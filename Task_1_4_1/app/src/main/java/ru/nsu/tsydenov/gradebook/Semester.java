@@ -1,4 +1,3 @@
-
 package ru.nsu.tsydenov.gradebook;
 
 import java.util.ArrayList;
