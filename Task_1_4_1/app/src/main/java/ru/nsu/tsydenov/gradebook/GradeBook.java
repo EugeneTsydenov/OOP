@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Stores student grades and checks academic conditions.
+ * A student's grade book.
  */
 public class GradeBook {
     private final List<Semester> semesters;
@@ -17,6 +17,13 @@ public class GradeBook {
     private final int totalFinalAssessments;
     private Grade thesisGrade;
 
+    /**
+     * Creates an empty grade book.
+     *
+     * @param paid true if the student pays
+     * @param totalFinalAssessments number of final grades in the study plan
+     * @throws IllegalArgumentException if the number is below 1
+     */
     public GradeBook(boolean paid, int totalFinalAssessments) {
         if (totalFinalAssessments <= 0) {
             throw new IllegalArgumentException(
@@ -29,6 +36,13 @@ public class GradeBook {
         this.thesisGrade = null;
     }
 
+    /**
+     * Adds a copy of a semester.
+     *
+     * @param semester semester to copy
+     * @throws NullPointerException if the semester is null
+     * @throws IllegalArgumentException if the number is already used
+     */
     public void addSemester(Semester semester) {
         Objects.requireNonNull(semester);
 
@@ -42,16 +56,38 @@ public class GradeBook {
         semesters.sort(Comparator.comparingInt(Semester::getNumber));
     }
 
+    /**
+     * Adds a result to a semester.
+     *
+     * @param semesterNumber semester number
+     * @param assessment result to add
+     * @throws IllegalArgumentException if the semester is missing
+     * @throws IllegalStateException if the semester is finished
+     * @throws NullPointerException if the result is null
+     */
     public void addAssessment(int semesterNumber, Assessment assessment) {
         Semester semester = findSemester(semesterNumber);
         semester.addAssessment(assessment);
     }
 
+    /**
+     * Marks a semester as finished.
+     *
+     * @param semesterNumber semester number
+     * @throws IllegalArgumentException if the semester is missing
+     */
     public void completeSemester(int semesterNumber) {
         Semester semester = findSemester(semesterNumber);
         semester.complete();
     }
 
+    /**
+     * Saves the final project grade.
+     *
+     * @param grade final project grade
+     * @throws NullPointerException if the grade is null
+     * @throws IllegalArgumentException if the grade is PASS
+     */
     public void setThesisGrade(Grade grade) {
         Objects.requireNonNull(grade);
 
@@ -62,6 +98,11 @@ public class GradeBook {
         this.thesisGrade = grade;
     }
 
+    /**
+     * Finds the average grade so far.
+     *
+     * @return the average of grades with numbers, or 0 if there are none
+     */
     public double calculateAverageGrade() {
         int sum = 0;
         int count = 0;
@@ -76,6 +117,12 @@ public class GradeBook {
         return count == 0 ? 0.0 : (double) sum / count;
     }
 
+    /**
+     * Checks if a paying student can study for free.
+     *
+     * @return true if the student pays and the last two finished semesters
+     *     have no fails or exam grades of 3
+     */
     public boolean canTransferToBudget() {
         if (!paid) {
             return false;
@@ -103,6 +150,12 @@ public class GradeBook {
         return completedCount == 2;
     }
 
+    /**
+     * Checks if the student can still get a diploma with honors.
+     *
+     * @return true if the student can still meet the grade rules
+     * @throws IllegalStateException if there are too many final grades
+     */
     public boolean canGetHonorsDiploma() {
         if (thesisGrade != null && thesisGrade != Grade.EXCELLENT) {
             return false;
@@ -144,6 +197,12 @@ public class GradeBook {
         return maxExcellent * 4L >= totalFinalAssessments * 3L;
     }
 
+    /**
+     * Checks if the student can get a higher scholarship now.
+     *
+     * @return true if the student studies for free and the last finished
+     *     semester meets the grade rules
+     */
     public boolean canGetIncreasedScholarship() {
         if (paid) {
             return false;
@@ -160,6 +219,13 @@ public class GradeBook {
         return false;
     }
 
+    /**
+     * Finds a semester by its number.
+     *
+     * @param number number to look for
+     * @return the semester with this number
+     * @throws IllegalArgumentException if the semester is missing
+     */
     private Semester findSemester(int number) {
         for (Semester semester : semesters) {
             if (semester.getNumber() == number) {

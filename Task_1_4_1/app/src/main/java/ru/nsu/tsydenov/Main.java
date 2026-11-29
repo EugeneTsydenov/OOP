@@ -8,13 +8,13 @@ import ru.nsu.tsydenov.gradebook.GradeBook;
 import ru.nsu.tsydenov.gradebook.Semester;
 
 /**
- * Demonstrates the electronic grade book.
+ * Shows how the grade book works.
  */
 public class Main {
     /**
-     * Runs the application.
+     * Prints results for two students.
      *
-     * @param args command-line arguments
+     * @param args values from the command line, unused here
      */
     public static void main(String[] args) {
         try {
