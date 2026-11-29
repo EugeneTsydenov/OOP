@@ -10,6 +10,7 @@ import java.util.List;
 
 /**
  * Finds all occurrences of a substring in a UTF-8 file.
+ * Algorith Knuth Morris Pratt
  */
 public class SubstringSearch {
 
@@ -56,6 +57,22 @@ public class SubstringSearch {
 
                 index++;
             }
+
+            // index = 0: a, matched = 1, result = []
+                    // index = 1: b, matched = 2, result = []
+                    // index = 2: a, matched = 3, result = []
+                    // index = 3: b, matched = 4, result = []
+                    // index = 4: a, matched = 5, result = []
+
+                    // index = 5: b, target[5] = c, mismatch
+                    // matched = prefix[4] = 3
+                    // b == target[3], matched = 4, result = []
+
+                    // index = 6: a, matched = 5, result = []
+
+                    // index = 7: c, matched = 6, full match
+                    // result.add(7 - 6 + 1) = result.add(2)
+                    // matched = prefix[5] = 0, result = [2]
         }
 
         return result;
@@ -68,6 +85,7 @@ public class SubstringSearch {
      * @return the prefix array
      */
     private static int[] buildPrefix(int[] pattern) {
+        //ababac
         int[] prefix = new int[pattern.length];
         int matched = 0;
 
@@ -82,6 +100,13 @@ public class SubstringSearch {
 
             prefix[i] = matched;
         }
+
+        // i = 0: a, matched = 0, prefix = [0, 0, 0, 0, 0, 0]
+        // i = 1: b, matched = 0, prefix = [0, 0, 0, 0, 0, 0]
+        // i = 2: a, matched = 1, prefix = [0, 0, 1, 0, 0, 0]
+        // i = 3: b, matched = 2, prefix = [0, 0, 1, 2, 0, 0]
+        // i = 4: a, matched = 3, prefix = [0, 0, 1, 2, 3, 0]
+        // i = 5: c, matched = 1, matched = 0, prefix = [0, 0, 1, 2, 3, 0]
 
         return prefix;
     }
