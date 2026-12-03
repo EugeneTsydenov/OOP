@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ru.nsu.tsydenov.gradebook.Assessment;
@@ -112,5 +113,38 @@ class SemesterTest {
 
         semester.addAssessment(new Assessment("Physics", AssessmentType.EXAM, Grade.GOOD));
         assertFalse(semester.hasOnlyExcellentGrades());
+    }
+
+    @Test
+    @DisplayName("Test: empty semester has no final grades")
+    void testFinalGradesInEmptySemester() {
+        Semester semester = new Semester(1);
+
+        assertTrue(semester.getFinalGrades().isEmpty());
+    }
+
+    @Test
+    @DisplayName("Test: final grades include only exams and graded credits")
+    void testFinalGradesSkipPassOrFailCredits() {
+        Semester semester = new Semester(1);
+        semester.addAssessment(new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT));
+        semester.addAssessment(new Assessment("Physics",
+                AssessmentType.DIFFERENTIATED_CREDIT, Grade.GOOD));
+        semester.addAssessment(new Assessment("English", AssessmentType.CREDIT, Grade.PASS));
+        semester.addAssessment(new Assessment("History", AssessmentType.CREDIT, Grade.FAIL));
+
+        assertEquals(Map.of("Math", Grade.EXCELLENT, "Physics", Grade.GOOD),
+                semester.getFinalGrades());
+    }
+
+    @Test
+    @DisplayName("Test: final grades use the last number grade for a subject")
+    void testFinalGradesUseLastGrade() {
+        Semester semester = new Semester(1);
+        semester.addAssessment(new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT));
+        semester.addAssessment(new Assessment("Math", AssessmentType.EXAM, Grade.GOOD));
+        semester.addAssessment(new Assessment("Math", AssessmentType.CREDIT, Grade.PASS));
+
+        assertEquals(Map.of("Math", Grade.GOOD), semester.getFinalGrades());
     }
 }

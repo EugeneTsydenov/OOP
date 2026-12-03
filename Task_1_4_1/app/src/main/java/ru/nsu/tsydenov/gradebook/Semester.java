@@ -1,7 +1,9 @@
 package ru.nsu.tsydenov.gradebook;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -142,5 +144,25 @@ public class Semester {
         }
 
         return hasNumericGrade;
+    }
+
+    /**
+     * Gets the latest numeric grade for each subject in this semester.
+     *
+     * @return a map of subject names and their grades
+     */
+    public Map<String, Grade> getFinalGrades() {
+        Map<String, Grade> grades = new HashMap<>();
+
+        for (Assessment assessment : assessments) {
+            if (assessment.hasNumericGrade()) {
+                grades.put(
+                        assessment.getSubject(),
+                        assessment.getGrade()
+                );
+            }
+        }
+
+        return grades;
     }
 }

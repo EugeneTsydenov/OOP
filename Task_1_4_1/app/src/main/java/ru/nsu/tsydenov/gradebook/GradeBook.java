@@ -163,19 +163,11 @@ public class GradeBook {
         Map<String, Grade> finalGrades = new HashMap<>();
 
         for (Semester semester : semesters) {
-            for (Assessment assessment : semester.getAssessments()) {
-                if (assessment.hasNumericGrade()) {
-                    finalGrades.put(
-                            assessment.getSubject(),
-                            assessment.getGrade()
-                    );
-                }
-            }
+            finalGrades.putAll(semester.getFinalGrades());
         }
 
         if (finalGrades.size() > totalFinalAssessments) {
-            throw new IllegalStateException(
-                    "Too many final assessments");
+            throw new IllegalStateException("Too many final assessments");
         }
 
         int excellentCount = 0;
