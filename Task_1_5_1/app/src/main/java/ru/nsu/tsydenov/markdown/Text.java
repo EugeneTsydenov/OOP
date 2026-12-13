@@ -6,6 +6,7 @@ import java.util.Objects;
  * Text in Markdown.
  */
 public class Text extends Element {
+
     private final String content;
 
     /**
@@ -65,6 +66,7 @@ public class Text extends Element {
      * Bold text.
      */
     public static final class Bold extends Text {
+
         /**
          * Creates bold text.
          *
@@ -92,6 +94,7 @@ public class Text extends Element {
      * Italic text.
      */
     public static final class Italic extends Text {
+
         /**
          * Creates italic text.
          *
@@ -119,6 +122,7 @@ public class Text extends Element {
      * Text with a line through it.
      */
     public static final class Strike extends Text {
+
         /**
          * Creates text with a line through it.
          *
@@ -146,6 +150,7 @@ public class Text extends Element {
      * Inline code.
      */
     public static final class Code extends Text {
+
         /**
          * Creates inline code.
          *
@@ -165,7 +170,33 @@ public class Text extends Element {
          */
         @Override
         public String toString() {
-            return "`" + super.toString() + "`";
+            String content = super.toString();
+
+            int max = 0;
+            int current = 0;
+
+            for (int i = 0; i < content.length(); i++) {
+                if (content.charAt(i) == '`') {
+                    current++;
+                    max = Math.max(max, current);
+                } else {
+                    current = 0;
+                }
+            }
+
+            String delimiter = "`".repeat(max + 1);
+
+            if (
+                content.startsWith("`") ||
+                content.endsWith("`") ||
+                (content.startsWith(" ") &&
+                    content.endsWith(" ") &&
+                    !content.isBlank())
+            ) {
+                content = " " + content + " ";
+            }
+
+            return delimiter + content + delimiter;
         }
     }
 }

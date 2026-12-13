@@ -6,6 +6,7 @@ import java.util.Objects;
  * A block of code in Markdown.
  */
 public final class CodeBlock extends Element {
+
     private final String content;
     private final String language;
 
@@ -44,9 +45,21 @@ public final class CodeBlock extends Element {
      */
     @Override
     public String toString() {
-        return "```" + language + "\n"
-            + content + "\n"
-            + "```";
+        int max = 0;
+        int current = 0;
+
+        for (int i = 0; i < content.length(); i++) {
+            if (content.charAt(i) == '`') {
+                current++;
+                max = Math.max(max, current);
+            } else {
+                current = 0;
+            }
+        }
+
+        String delimiter = "`".repeat(Math.max(3, max + 1));
+
+        return delimiter + language + "\n" + content + "\n" + delimiter;
     }
 
     /**
@@ -65,8 +78,7 @@ public final class CodeBlock extends Element {
             return false;
         }
 
-        return content.equals(other.content)
-            && language.equals(other.language);
+        return content.equals(other.content) && language.equals(other.language);
     }
 
     /**

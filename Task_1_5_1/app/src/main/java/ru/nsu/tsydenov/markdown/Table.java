@@ -220,7 +220,9 @@ public final class Table extends Element {
             List<String> row = new ArrayList<>();
 
             for (Object cell : cells) {
-                row.add(Objects.requireNonNull(cell).toString());
+                String content = Objects.requireNonNull(cell).toString();
+
+                row.add(content.replace("|", "\\|"));
             }
 
             rows.add(List.copyOf(row));
