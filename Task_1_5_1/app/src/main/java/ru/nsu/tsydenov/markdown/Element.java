@@ -7,7 +7,7 @@ public abstract class Element {
     /**
      * Turns this element into Markdown.
      *
-     * For example, a level 1 heading returns {@code # Title}.
+     * <p>For example, a level 1 heading returns {@code # Title}.
      *
      * @return the Markdown text
      */

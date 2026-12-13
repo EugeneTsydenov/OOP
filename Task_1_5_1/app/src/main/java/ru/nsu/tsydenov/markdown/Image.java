@@ -24,7 +24,7 @@ public final class Image extends Element {
     /**
      * Formats the alternative text and URL as a Markdown image.
      *
-     * For example, {@code new Image("Logo", "logo.png")} returns
+     * <p>For example, {@code new Image("Logo", "logo.png")} returns
      * {@code ![Logo](logo.png)}.
      *
      * @return the Markdown image

@@ -43,7 +43,7 @@ public final class Header extends Element {
     /**
      * Adds heading marks for this level.
      *
-     * For example, {@code new Header("Title", 2)} returns {@code ## Title}.
+     * <p>For example, {@code new Header("Title", 2)} returns {@code ## Title}.
      *
      * @return the Markdown heading
      */

@@ -25,12 +25,12 @@ public final class MarkdownList extends Element {
     /**
      * Adds numbers or bullets to the items and indents extra lines.
      *
-     * For example, a numbered list with two items returns
+     * <p>For example, a numbered list with two items returns
      * <pre>{@code
      * 1. First
      * 2. Second}</pre>
      *
-     * The same items in a bulleted list return
+     * <p>The same items in a bulleted list return
      * <pre>{@code
      * - First
      * - Second}</pre>

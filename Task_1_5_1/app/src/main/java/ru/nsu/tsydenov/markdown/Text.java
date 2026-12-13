@@ -22,7 +22,7 @@ public class Text extends Element {
     /**
      * Gets the text as given.
      *
-     * For example, {@code new Text("Hello")} returns {@code Hello}.
+     * <p>For example, {@code new Text("Hello")} returns {@code Hello}.
      *
      * @return the original text
      */
@@ -80,7 +80,7 @@ public class Text extends Element {
         /**
          * Adds Markdown marks for bold text.
          *
-         * For example, {@code new Text.Bold("Hello")} returns {@code **Hello**}.
+         * <p>For example, {@code new Text.Bold("Hello")} returns {@code **Hello**}.
          *
          * @return the bold text in Markdown
          */
@@ -108,7 +108,7 @@ public class Text extends Element {
         /**
          * Adds Markdown marks for italic text.
          *
-         * For example, {@code new Text.Italic("Hello")} returns {@code *Hello*}.
+         * <p>For example, {@code new Text.Italic("Hello")} returns {@code *Hello*}.
          *
          * @return the italic text in Markdown
          */
@@ -136,7 +136,7 @@ public class Text extends Element {
         /**
          * Adds Markdown marks for strikethrough.
          *
-         * For example, {@code new Text.Strike("Hello")} returns {@code ~~Hello~~}.
+         * <p>For example, {@code new Text.Strike("Hello")} returns {@code ~~Hello~~}.
          *
          * @return the strikethrough text in Markdown
          */
@@ -164,7 +164,7 @@ public class Text extends Element {
         /**
          * Wraps the code in backticks.
          *
-         * For example, {@code new Text.Code("x")} returns {@code `x`}.
+         * <p>For example, {@code new Text.Code("x")} returns {@code `x`}.
          *
          * @return the inline code in Markdown
          */
@@ -186,13 +186,11 @@ public class Text extends Element {
 
             String delimiter = "`".repeat(max + 1);
 
-            if (
-                content.startsWith("`") ||
-                content.endsWith("`") ||
-                (content.startsWith(" ") &&
-                    content.endsWith(" ") &&
-                    !content.isBlank())
-            ) {
+            if (content.startsWith("`")
+                    || content.endsWith("`")
+                    || (content.startsWith(" ")
+                            && content.endsWith(" ")
+                            && !content.isBlank())) {
                 content = " " + content + " ";
             }
 

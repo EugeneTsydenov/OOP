@@ -35,7 +35,7 @@ public final class CodeBlock extends Element {
     /**
      * Adds code fences and the language name.
      *
-     * For example, {@code new CodeBlock("int x = 1;", "java")} returns
+     * <p>For example, {@code new CodeBlock("int x = 1;", "java")} returns
      * <pre>{@code
      * ```java
      * int x = 1;

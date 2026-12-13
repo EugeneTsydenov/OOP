@@ -1,7 +1,6 @@
 package ru.nsu.tsydenov;
 
 import java.util.List;
-
 import ru.nsu.tsydenov.markdown.CodeBlock;
 import ru.nsu.tsydenov.markdown.Header;
 import ru.nsu.tsydenov.markdown.Image;

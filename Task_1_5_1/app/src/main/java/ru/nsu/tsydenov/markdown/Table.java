@@ -63,7 +63,7 @@ public final class Table extends Element {
     /**
      * Formats the header, column separator, and rows.
      *
-     * For example, a table with a right-aligned index and a left-aligned name returns
+     * <p>For example, a table with a right-aligned index and a left-aligned name returns
      * <pre>{@code
      * | Index | Name |
      * | ---: | :--- |

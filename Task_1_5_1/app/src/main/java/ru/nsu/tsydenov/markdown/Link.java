@@ -35,7 +35,7 @@ public final class Link extends Element {
     /**
      * Formats the text and URL as a Markdown link.
      *
-     * For example, {@code new Link("Home", "/home")} returns {@code [Home](/home)}.
+     * <p>For example, {@code new Link("Home", "/home")} returns {@code [Home](/home)}.
      *
      * @return the Markdown link
      */

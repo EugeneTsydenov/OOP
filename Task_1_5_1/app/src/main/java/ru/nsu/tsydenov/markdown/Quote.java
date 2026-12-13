@@ -31,7 +31,7 @@ public final class Quote extends Element {
     /**
      * Adds a quote mark to each line.
      *
-     * For example, {@code new Quote("First\nSecond")} returns
+     * <p>For example, {@code new Quote("First\nSecond")} returns
      * <pre>{@code
      * > First
      * > Second}</pre>

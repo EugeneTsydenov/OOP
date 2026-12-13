@@ -35,7 +35,7 @@ public final class Task extends Element {
     /**
      * Adds a checkbox that shows if the task is done.
      *
-     * For example, a finished task returns {@code - [x] Write code}
+     * <p>For example, a finished task returns {@code - [x] Write code}
      * and an unfinished task returns {@code - [ ] Write code}.
      *
      * @return the Markdown task
