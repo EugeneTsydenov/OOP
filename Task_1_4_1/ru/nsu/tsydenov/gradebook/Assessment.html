@@ -91,7 +91,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Assessment</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">A result for one subject.</div>
+<div class="block">A dated attempt for one subject.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -107,7 +107,14 @@ loadScripts(document, 'script');</script>
  <a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a>&nbsp;type,
  <a href="Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a>&nbsp;grade)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a result for a subject.</div>
+<div class="block">Creates a result for a subject with today's date.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType,ru.nsu.tsydenov.gradebook.Grade,java.time.LocalDate)" class="member-name-link">Assessment</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subject,
+ <a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a>&nbsp;type,
+ <a href="Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a>&nbsp;grade,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a result for a subject on the given date.</div>
 </div>
 </div>
 </section>
@@ -133,24 +140,29 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks if this grade blocks a higher scholarship.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrade()" class="member-name-link">getGrade</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDate()" class="member-name-link">getDate</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets the date of the attempt.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrade()" class="member-name-link">getGrade</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the grade.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSubject()" class="member-name-link">getSubject</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSubject()" class="member-name-link">getSubject</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the subject name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getType()" class="member-name-link">getType</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getType()" class="member-name-link">getType</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the type of exam or credit.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNumericGrade()" class="member-name-link">hasNumericGrade</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNumericGrade()" class="member-name-link">hasNumericGrade</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks if the grade uses a number.</div>
 </div>
 </div>
@@ -176,12 +188,32 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Assessment</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subject,
  <a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a>&nbsp;type,
  <a href="Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a>&nbsp;grade)</span></div>
-<div class="block">Creates a result for a subject.</div>
+<div class="block">Creates a result for a subject with today's date.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>subject</code> - subject name</dd>
 <dd><code>type</code> - exam or credit type</dd>
 <dd><code>grade</code> - subject grade</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if any value is null</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the name is blank or the grade does not fit</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType,ru.nsu.tsydenov.gradebook.Grade,java.time.LocalDate)">
+<h3>Assessment</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Assessment</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subject,
+ <a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a>&nbsp;type,
+ <a href="Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a>&nbsp;grade,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</span></div>
+<div class="block">Creates a result for a subject on the given date.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>subject</code> - subject name</dd>
+<dd><code>type</code> - exam or credit type</dd>
+<dd><code>grade</code> - subject grade</dd>
+<dd><code>date</code> - attempt date</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if any value is null</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the name is blank or the grade does not fit</dd>
@@ -226,6 +258,17 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the grade</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getDate()">
+<h3>getDate</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></span>&nbsp;<span class="element-name">getDate</span>()</div>
+<div class="block">Gets the date of the attempt.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the attempt date</dd>
 </dl>
 </section>
 </li>

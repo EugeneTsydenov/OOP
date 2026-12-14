@@ -60,17 +60,29 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Adds a result to this semester.</div>
 </dd>
+<dt><a href="ru/nsu/tsydenov/gradebook/GradeBook.html#addRetake(int,ru.nsu.tsydenov.gradebook.Assessment)" class="member-name-link">addRetake(int, Assessment)</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/GradeBook.html" title="class in ru.nsu.tsydenov.gradebook">GradeBook</a></dt>
+<dd>
+<div class="block">Records a retake in the semester of the original assessment.</div>
+</dd>
+<dt><a href="ru/nsu/tsydenov/gradebook/Semester.html#addRetake(ru.nsu.tsydenov.gradebook.Assessment)" class="member-name-link">addRetake(Assessment)</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a></dt>
+<dd>
+<div class="block">Records another attempt for an existing assessment, even after the semester ends.</div>
+</dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/GradeBook.html#addSemester(ru.nsu.tsydenov.gradebook.Semester)" class="member-name-link">addSemester(Semester)</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/GradeBook.html" title="class in ru.nsu.tsydenov.gradebook">GradeBook</a></dt>
 <dd>
 <div class="block">Adds a copy of a semester.</div>
 </dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/Assessment.html" class="type-name-link" title="class in ru.nsu.tsydenov.gradebook">Assessment</a> - Class in <a href="ru/nsu/tsydenov/gradebook/package-summary.html">ru.nsu.tsydenov.gradebook</a></dt>
 <dd>
-<div class="block">A result for one subject.</div>
+<div class="block">A dated attempt for one subject.</div>
 </dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/Assessment.html#%3Cinit%3E(java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType,ru.nsu.tsydenov.gradebook.Grade)" class="member-name-link">Assessment(String, AssessmentType, Grade)</a> - Constructor for class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a></dt>
 <dd>
-<div class="block">Creates a result for a subject.</div>
+<div class="block">Creates a result for a subject with today's date.</div>
+</dd>
+<dt><a href="ru/nsu/tsydenov/gradebook/Assessment.html#%3Cinit%3E(java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType,ru.nsu.tsydenov.gradebook.Grade,java.time.LocalDate)" class="member-name-link">Assessment(String, AssessmentType, Grade, LocalDate)</a> - Constructor for class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a></dt>
+<dd>
+<div class="block">Creates a result for a subject on the given date.</div>
 </dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/AssessmentType.html" class="type-name-link" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a> - Enum Class in <a href="ru/nsu/tsydenov/gradebook/package-summary.html">ru.nsu.tsydenov.gradebook</a></dt>
 <dd>
@@ -154,13 +166,29 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:G">G</h2>
 <dl class="index">
+<dt><a href="ru/nsu/tsydenov/gradebook/GradeBook.html#getAssessmentHistory(int,java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType)" class="member-name-link">getAssessmentHistory(int, String, AssessmentType)</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/GradeBook.html" title="class in ru.nsu.tsydenov.gradebook">GradeBook</a></dt>
+<dd>
+<div class="block">Gets the dated attempts for an assessment in its original semester.</div>
+</dd>
+<dt><a href="ru/nsu/tsydenov/gradebook/Semester.html#getAssessmentHistory(java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType)" class="member-name-link">getAssessmentHistory(String, AssessmentType)</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a></dt>
+<dd>
+<div class="block">Gets all attempts for a subject and assessment type in date order.</div>
+</dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/Semester.html#getAssessments()" class="member-name-link">getAssessments()</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a></dt>
 <dd>
 <div class="block">Gets a copy of the result list.</div>
 </dd>
+<dt><a href="ru/nsu/tsydenov/gradebook/Assessment.html#getDate()" class="member-name-link">getDate()</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a></dt>
+<dd>
+<div class="block">Gets the date of the attempt.</div>
+</dd>
+<dt><a href="ru/nsu/tsydenov/gradebook/Grade.html#getDisplayName()" class="member-name-link">getDisplayName()</a> - Method in enum class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a></dt>
+<dd>
+<div class="block">Gets the label to show in the grade book.</div>
+</dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/Semester.html#getFinalGrades()" class="member-name-link">getFinalGrades()</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a></dt>
 <dd>
-<div class="block">Gets the latest numeric grade for each subject in this semester.</div>
+<div class="block">Gets the latest passing numeric grade for each subject in this semester.</div>
 </dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/Assessment.html#getGrade()" class="member-name-link">getGrade()</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a></dt>
 <dd>
@@ -168,7 +196,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/Semester.html#getGradeStats()" class="member-name-link">getGradeStats()</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a></dt>
 <dd>
-<div class="block">Adds up and counts number grades.</div>
+<div class="block">Adds up and counts the latest passing numeric grades.</div>
 </dd>
 <dt><a href="ru/nsu/tsydenov/gradebook/Semester.html#getNumber()" class="member-name-link">getNumber()</a> - Method in class ru.nsu.tsydenov.gradebook.<a href="ru/nsu/tsydenov/gradebook/Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a></dt>
 <dd>

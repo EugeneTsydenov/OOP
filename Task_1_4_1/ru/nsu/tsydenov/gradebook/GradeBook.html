@@ -129,34 +129,47 @@ loadScripts(document, 'script');</script>
 <div class="block">Adds a result to a semester.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addSemester(ru.nsu.tsydenov.gradebook.Semester)" class="member-name-link">addSemester</a><wbr>(<a href="Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a>&nbsp;semester)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addRetake(int,ru.nsu.tsydenov.gradebook.Assessment)" class="member-name-link">addRetake</a><wbr>(int&nbsp;semesterNumber,
+ <a href="Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a>&nbsp;attempt)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds a copy of a semester.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#calculateAverageGrade()" class="member-name-link">calculateAverageGrade</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Finds the average grade so far.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetHonorsDiploma()" class="member-name-link">canGetHonorsDiploma</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks if the student can still get a diploma with honors.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetIncreasedScholarship()" class="member-name-link">canGetIncreasedScholarship</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks if the student can get a higher scholarship now.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTransferToBudget()" class="member-name-link">canTransferToBudget</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks if a paying student can study for free.</div>
+<div class="block">Records a retake in the semester of the original assessment.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#completeSemester(int)" class="member-name-link">completeSemester</a><wbr>(int&nbsp;semesterNumber)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addSemester(ru.nsu.tsydenov.gradebook.Semester)" class="member-name-link">addSemester</a><wbr>(<a href="Semester.html" title="class in ru.nsu.tsydenov.gradebook">Semester</a>&nbsp;semester)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds a copy of a semester.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#calculateAverageGrade()" class="member-name-link">calculateAverageGrade</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Finds the average grade so far.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetHonorsDiploma()" class="member-name-link">canGetHonorsDiploma</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks if the student can still get a diploma with honors.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetIncreasedScholarship()" class="member-name-link">canGetIncreasedScholarship</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks if the student can get a higher scholarship now.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTransferToBudget()" class="member-name-link">canTransferToBudget</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks if a paying student can study for free.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#completeSemester(int)" class="member-name-link">completeSemester</a><wbr>(int&nbsp;semesterNumber)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Marks a semester as finished.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAssessmentHistory(int,java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType)" class="member-name-link">getAssessmentHistory</a><wbr>(int&nbsp;semesterNumber,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subject,
+ <a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a>&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets the dated attempts for an assessment in its original semester.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setThesisGrade(ru.nsu.tsydenov.gradebook.Grade)" class="member-name-link">setThesisGrade</a><wbr>(<a href="Grade.html" title="enum class in ru.nsu.tsydenov.gradebook">Grade</a>&nbsp;grade)</code></div>
@@ -235,6 +248,41 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="addRetake(int,ru.nsu.tsydenov.gradebook.Assessment)">
+<h3>addRetake</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addRetake</span><wbr><span class="parameters">(int&nbsp;semesterNumber,
+ <a href="Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a>&nbsp;attempt)</span></div>
+<div class="block">Records a retake in the semester of the original assessment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>semesterNumber</code> - original semester number</dd>
+<dd><code>attempt</code> - retake result</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the semester or original assessment is missing</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if the attempt is null</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getAssessmentHistory(int,java.lang.String,ru.nsu.tsydenov.gradebook.AssessmentType)">
+<h3>getAssessmentHistory</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Assessment.html" title="class in ru.nsu.tsydenov.gradebook">Assessment</a>&gt;</span>&nbsp;<span class="element-name">getAssessmentHistory</span><wbr><span class="parameters">(int&nbsp;semesterNumber,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subject,
+ <a href="AssessmentType.html" title="enum class in ru.nsu.tsydenov.gradebook">AssessmentType</a>&nbsp;type)</span></div>
+<div class="block">Gets the dated attempts for an assessment in its original semester.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>semesterNumber</code> - original semester number</dd>
+<dd><code>subject</code> - subject name</dd>
+<dd><code>type</code> - exam or credit type</dd>
+<dt>Returns:</dt>
+<dd>an immutable history in date order</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the semester is missing</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="completeSemester(int)">
 <h3>completeSemester</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">completeSemester</span><wbr><span class="parameters">(int&nbsp;semesterNumber)</span></div>
@@ -268,7 +316,7 @@ loadScripts(document, 'script');</script>
 <div class="block">Finds the average grade so far.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the average of grades with numbers, or 0 if there are none</dd>
+<dd>the average of passing numeric grades, or 0 if there are none</dd>
 </dl>
 </section>
 </li>
