@@ -1,17 +1,19 @@
 package ru.nsu.tsydenov.gradebook;
 
+import java.time.LocalDate;
 import java.util.Objects;
 
 /**
- * A result for one subject.
+ * A dated attempt for one subject.
  */
 public class Assessment {
     private final String subject;
     private final AssessmentType type;
     private final Grade grade;
+    private final LocalDate date;
 
     /**
-     * Creates a result for a subject.
+     * Creates a result for a subject with today's date.
      *
      * @param subject subject name
      * @param type exam or credit type
@@ -20,6 +22,20 @@ public class Assessment {
      * @throws IllegalArgumentException if the name is blank or the grade does not fit
      */
     public Assessment(String subject, AssessmentType type, Grade grade) {
+        this(subject, type, grade, LocalDate.now());
+    }
+
+    /**
+     * Creates a result for a subject on the given date.
+     *
+     * @param subject subject name
+     * @param type exam or credit type
+     * @param grade subject grade
+     * @param date attempt date
+     * @throws NullPointerException if any value is null
+     * @throws IllegalArgumentException if the name is blank or the grade does not fit
+     */
+    public Assessment(String subject, AssessmentType type, Grade grade, LocalDate date) {
         Objects.requireNonNull(subject);
         Objects.requireNonNull(type);
         Objects.requireNonNull(grade);
@@ -39,6 +55,7 @@ public class Assessment {
         this.subject = subject;
         this.type = type;
         this.grade = grade;
+        this.date = Objects.requireNonNull(date);
     }
 
     /**
@@ -66,6 +83,15 @@ public class Assessment {
      */
     public Grade getGrade() {
         return grade;
+    }
+
+    /**
+     * Gets the date of the attempt.
+     *
+     * @return the attempt date
+     */
+    public LocalDate getDate() {
+        return date;
     }
 
     /**

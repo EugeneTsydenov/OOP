@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
@@ -67,7 +68,7 @@ class SemesterTest {
     }
 
     @Test
-    @DisplayName("Test: finished semester does not accept new results")
+    @DisplayName("Test: finished semester does not accept new assessments")
     void testCompleteSemester() {
         Semester semester = new Semester(1);
         semester.complete();
@@ -78,13 +79,14 @@ class SemesterTest {
     }
 
     @Test
-    @DisplayName("Test: grade stats count only exams and graded credits")
+    @DisplayName("Test: grade stats count only passed exams and graded credits")
     void testGetGradeStats() {
         Semester semester = new Semester(1);
         semester.addAssessment(new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT));
         semester.addAssessment(new Assessment("Physics",
                 AssessmentType.DIFFERENTIATED_CREDIT, Grade.GOOD));
         semester.addAssessment(new Assessment("English", AssessmentType.CREDIT, Grade.FAIL));
+        semester.addAssessment(new Assessment("History", AssessmentType.EXAM, Grade.FAIL));
 
         assertEquals(new GradeStats(9, 2), semester.getGradeStats());
     }
@@ -138,13 +140,20 @@ class SemesterTest {
     }
 
     @Test
-    @DisplayName("Test: final grades use the last number grade for a subject")
-    void testFinalGradesUseLastGrade() {
+    @DisplayName("Test: final grades use the latest passing grade by date")
+    void testFinalGradesUseLatestPassingGrade() {
         Semester semester = new Semester(1);
-        semester.addAssessment(new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT));
-        semester.addAssessment(new Assessment("Math", AssessmentType.EXAM, Grade.GOOD));
+        semester.addAssessment(new Assessment("Math", AssessmentType.EXAM, Grade.FAIL,
+                LocalDate.of(2026, 1, 15)));
+        semester.addRetake(new Assessment("Math", AssessmentType.EXAM, Grade.GOOD,
+                LocalDate.of(2026, 2, 5)));
+        semester.addRetake(new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT,
+                LocalDate.of(2026, 1, 29)));
+        semester.addRetake(new Assessment("Math", AssessmentType.EXAM, Grade.FAIL,
+                LocalDate.of(2026, 2, 12)));
         semester.addAssessment(new Assessment("Math", AssessmentType.CREDIT, Grade.PASS));
 
         assertEquals(Map.of("Math", Grade.GOOD), semester.getFinalGrades());
+        assertEquals(new GradeStats(4, 1), semester.getGradeStats());
     }
 }

@@ -70,6 +70,32 @@ public class GradeBook {
     }
 
     /**
+     * Records a retake in the semester of the original assessment.
+     *
+     * @param semesterNumber original semester number
+     * @param attempt retake result
+     * @throws IllegalArgumentException if the semester or original assessment is missing
+     * @throws NullPointerException if the attempt is null
+     */
+    public void addRetake(int semesterNumber, Assessment attempt) {
+        findSemester(semesterNumber).addRetake(attempt);
+    }
+
+    /**
+     * Gets the dated attempts for an assessment in its original semester.
+     *
+     * @param semesterNumber original semester number
+     * @param subject subject name
+     * @param type exam or credit type
+     * @return an immutable history in date order
+     * @throws IllegalArgumentException if the semester is missing
+     */
+    public List<Assessment> getAssessmentHistory(
+            int semesterNumber, String subject, AssessmentType type) {
+        return findSemester(semesterNumber).getAssessmentHistory(subject, type);
+    }
+
+    /**
      * Marks a semester as finished.
      *
      * @param semesterNumber semester number
@@ -100,7 +126,7 @@ public class GradeBook {
     /**
      * Finds the average grade so far.
      *
-     * @return the average of grades with numbers, or 0 if there are none
+     * @return the average of passing numeric grades, or 0 if there are none
      */
     public double calculateAverageGrade() {
         int sum = 0;

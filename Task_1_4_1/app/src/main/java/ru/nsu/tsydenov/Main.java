@@ -1,6 +1,7 @@
 
 package ru.nsu.tsydenov;
 
+import java.time.LocalDate;
 import ru.nsu.tsydenov.gradebook.Assessment;
 import ru.nsu.tsydenov.gradebook.AssessmentType;
 import ru.nsu.tsydenov.gradebook.Grade;
@@ -22,12 +23,16 @@ public class Main {
 
             paidStudent.addSemester(new Semester(1));
             paidStudent.addAssessment(1,
-                    new Assessment("Math", AssessmentType.EXAM, Grade.GOOD));
+                    new Assessment("Math", AssessmentType.EXAM, Grade.FAIL,
+                            LocalDate.of(2026, 1, 15)));
             paidStudent.addAssessment(1,
                     new Assessment("Programming", AssessmentType.EXAM, Grade.EXCELLENT));
             paidStudent.addAssessment(1,
                     new Assessment("English", AssessmentType.CREDIT, Grade.PASS));
             paidStudent.completeSemester(1);
+            paidStudent.addRetake(1,
+                    new Assessment("Math", AssessmentType.EXAM, Grade.GOOD,
+                            LocalDate.of(2026, 2, 5)));
 
             paidStudent.addSemester(new Semester(2));
             paidStudent.addAssessment(2,
@@ -40,6 +45,11 @@ public class Main {
             paidStudent.completeSemester(2);
 
             System.out.println("-----Paid student----");
+            System.out.println("Math attempts in semester 1:");
+            for (Assessment attempt : paidStudent.getAssessmentHistory(
+                    1, "Math", AssessmentType.EXAM)) {
+                System.out.println(attempt.getDate() + " " + attempt.getGrade().getDisplayName());
+            }
             System.out.println("Average grade: "
                     + paidStudent.calculateAverageGrade());
             System.out.println("Can transfer to budget: "

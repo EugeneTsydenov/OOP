@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ru.nsu.tsydenov.gradebook.Assessment;
@@ -57,11 +59,12 @@ class GradeBookTest {
     }
 
     @Test
-    @DisplayName("Test: average is zero with only pass or fail credits")
-    void testAverageWithoutNumberGrades() {
+    @DisplayName("Test: average is zero with only a pass credit and a failed exam")
+    void testAverageWithoutPassingNumericGrades() {
         GradeBook gradeBook = new GradeBook(true, 4);
         gradeBook.addSemester(new Semester(1));
         gradeBook.addAssessment(1, new Assessment("English", AssessmentType.CREDIT, Grade.PASS));
+        gradeBook.addAssessment(1, new Assessment("Math", AssessmentType.EXAM, Grade.FAIL));
 
         assertEquals(0.0, gradeBook.calculateAverageGrade());
     }
@@ -81,6 +84,27 @@ class GradeBookTest {
         gradeBook.addAssessment(2, new Assessment("English", AssessmentType.CREDIT, Grade.PASS));
 
         assertEquals(13.0 / 3, gradeBook.calculateAverageGrade(), 0.0001);
+    }
+
+    @Test
+    @DisplayName("Test: a finished semester keeps dated retakes and uses the passing result")
+    void testRetakeAfterSemesterCompletion() {
+        GradeBook gradeBook = new GradeBook(true, 4);
+        gradeBook.addSemester(new Semester(1));
+        Assessment failedExam = new Assessment("Math", AssessmentType.EXAM, Grade.FAIL,
+                LocalDate.of(2026, 1, 15));
+        Assessment failedRetake = new Assessment("Math", AssessmentType.EXAM, Grade.FAIL,
+                LocalDate.of(2026, 1, 29));
+        Assessment passedRetake = new Assessment("Math", AssessmentType.EXAM, Grade.GOOD,
+                LocalDate.of(2026, 2, 5));
+        gradeBook.addAssessment(1, failedExam);
+        gradeBook.completeSemester(1);
+        gradeBook.addRetake(1, passedRetake);
+        gradeBook.addRetake(1, failedRetake);
+
+        assertEquals(List.of(failedExam, failedRetake, passedRetake),
+                gradeBook.getAssessmentHistory(1, "Math", AssessmentType.EXAM));
+        assertEquals(4.0, gradeBook.calculateAverageGrade());
     }
 
     @Test
@@ -113,6 +137,26 @@ class GradeBookTest {
         gradeBook.completeSemester(2);
 
         assertFalse(gradeBook.canTransferToBudget());
+    }
+
+    @Test
+    @DisplayName("Test: a passed retake clears a failed exam for budget transfer")
+    void testPassedRetakeAllowsBudgetTransfer() {
+        GradeBook gradeBook = new GradeBook(true, 4);
+        gradeBook.addSemester(new Semester(1));
+        gradeBook.addAssessment(1, new Assessment("Math", AssessmentType.EXAM, Grade.GOOD));
+        gradeBook.completeSemester(1);
+        gradeBook.addSemester(new Semester(2));
+        gradeBook.addAssessment(2, new Assessment("Physics", AssessmentType.EXAM, Grade.FAIL,
+                LocalDate.of(2026, 6, 15)));
+        gradeBook.completeSemester(2);
+
+        assertFalse(gradeBook.canTransferToBudget());
+
+        gradeBook.addRetake(2, new Assessment("Physics", AssessmentType.EXAM, Grade.GOOD,
+                LocalDate.of(2026, 6, 29)));
+
+        assertTrue(gradeBook.canTransferToBudget());
     }
 
     @Test
@@ -166,8 +210,8 @@ class GradeBookTest {
     }
 
     @Test
-    @DisplayName("Test: honors use the last grade and accept exactly 75 percent of grades at 5")
-    void testHonorsDiplomaUsesLastGrade() {
+    @DisplayName("Test: honors use the passed retake and accept 75 percent of grades at 5")
+    void testHonorsDiplomaUsesPassedRetake() {
         GradeBook gradeBook = new GradeBook(false, 4);
         gradeBook.addSemester(new Semester(1));
         gradeBook.addAssessment(1,
@@ -176,12 +220,18 @@ class GradeBookTest {
         gradeBook.completeSemester(1);
 
         gradeBook.addSemester(new Semester(2));
-        gradeBook.addAssessment(2, new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT));
+        gradeBook.addAssessment(2, new Assessment("Math", AssessmentType.EXAM, Grade.FAIL,
+                LocalDate.of(2026, 6, 15)));
         gradeBook.addAssessment(2, new Assessment("History", AssessmentType.EXAM, Grade.EXCELLENT));
         gradeBook.addAssessment(2, new Assessment("Biology", AssessmentType.EXAM, Grade.EXCELLENT));
         gradeBook.addAssessment(2, new Assessment("English", AssessmentType.CREDIT, Grade.PASS));
         gradeBook.completeSemester(2);
         gradeBook.setThesisGrade(Grade.EXCELLENT);
+
+        assertFalse(gradeBook.canGetHonorsDiploma());
+
+        gradeBook.addRetake(2, new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT,
+                LocalDate.of(2026, 6, 29)));
 
         assertTrue(gradeBook.canGetHonorsDiploma());
     }
@@ -259,10 +309,16 @@ class GradeBookTest {
 
         gradeBook.completeSemester(1);
         gradeBook.addSemester(new Semester(2));
-        gradeBook.addAssessment(2, new Assessment("Physics", AssessmentType.EXAM, Grade.GOOD));
+        gradeBook.addAssessment(2, new Assessment("Physics", AssessmentType.EXAM, Grade.FAIL,
+                LocalDate.of(2026, 6, 15)));
         assertTrue(gradeBook.canGetIncreasedScholarship());
 
         gradeBook.completeSemester(2);
         assertFalse(gradeBook.canGetIncreasedScholarship());
+
+        gradeBook.addRetake(2, new Assessment("Physics", AssessmentType.EXAM, Grade.EXCELLENT,
+                LocalDate.of(2026, 6, 29)));
+
+        assertTrue(gradeBook.canGetIncreasedScholarship());
     }
 }

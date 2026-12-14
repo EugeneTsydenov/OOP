@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ru.nsu.tsydenov.gradebook.Assessment;
@@ -19,11 +20,21 @@ class AssessmentTest {
     @Test
     @DisplayName("Test: create assessment with valid values")
     void testValidAssessmentCreation() {
-        Assessment assessment = new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT);
+        LocalDate date = LocalDate.of(2026, 1, 15);
+        Assessment assessment = new Assessment("Math", AssessmentType.EXAM, Grade.EXCELLENT, date);
 
         assertEquals("Math", assessment.getSubject());
         assertEquals(AssessmentType.EXAM, assessment.getType());
         assertEquals(Grade.EXCELLENT, assessment.getGrade());
+        assertEquals(date, assessment.getDate());
+    }
+
+    @Test
+    @DisplayName("Test: a failed attempt is displayed as Не сдал")
+    void testFailedAttemptStatus() {
+        Assessment assessment = new Assessment("Math", AssessmentType.EXAM, Grade.FAIL);
+
+        assertEquals("Не сдал", assessment.getGrade().getDisplayName());
     }
 
     @Test

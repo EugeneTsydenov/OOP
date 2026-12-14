@@ -6,29 +6,26 @@ package ru.nsu.tsydenov.gradebook;
  */
 public enum Grade {
     /** Grade 5. */
-    EXCELLENT(5),
+    EXCELLENT(5, "5"),
 
     /** Grade 4. */
-    GOOD(4),
+    GOOD(4, "4"),
 
     /** Grade 3. */
-    SATISFACTORY(3),
+    SATISFACTORY(3, "3"),
 
     /** A failed exam or credit. */
-    FAIL(2),
+    FAIL(2, "Не сдал"),
 
     /** A passed credit. */
-    PASS(0);
+    PASS(0, "Зачтено");
 
     private final int value;
+    private final String displayName;
 
-    /**
-     * Sets the number for this grade.
-     *
-     * @param value number for the grade
-     */
-    Grade(int value) {
+    Grade(int value, String displayName) {
         this.value = value;
+        this.displayName = displayName;
     }
 
     /**
@@ -38,5 +35,14 @@ public enum Grade {
      */
     public int getValue() {
         return value;
+    }
+
+    /**
+     * Gets the label to show in the grade book.
+     *
+     * @return the grade label
+     */
+    public String getDisplayName() {
+        return displayName;
     }
 }
